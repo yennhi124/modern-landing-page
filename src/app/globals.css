@@ -1,26 +1,33 @@
 @import "tailwindcss";
 
+/* Bắt buộc để Tailwind v4+ nhận diện class .dark từ next-themes (không dựa vào prefers-color-scheme) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Giữ nguyên các biến CSS của bạn, nhưng chuyển sang dùng light-dark() để hỗ trợ dark mode tốt hơn (Tailwind v4 khuyến nghị) */
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
 
+/* Dark mode variables (áp dụng khi .dark có mặt) */
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+/* Optional: Dùng light-dark() cho màu (Tailwind v4 style mới, ngắn gọn hơn) */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: light-dark(var(--background), #0a0a0a);
+  --color-foreground: light-dark(var(--foreground), #ededed);
+  --font-sans: var(--font-geist-sans, system-ui, sans-serif);
+  --font-mono: var(--font-geist-mono, ui-monospace, monospace);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Body dùng biến CSS (đã responsive với dark mode) */
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
 }
+
